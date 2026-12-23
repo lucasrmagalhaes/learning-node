@@ -57,7 +57,7 @@ io.on('connection', (socket) => {
 })
 
 mongoose.connect(
-    'mongodb+srv://user:user@cluster0.a9l8i.mongodb.net/learning_node?retryWrites=true&w=majority', 
+    process.env.MONGO_CONNECTION || 'mongodb://localhost:27017/learning_node',
     { useNewUrlParser: true, useUnifiedTopology: true }).then(() => {
         console.log('MongoDB Connected')
     }
